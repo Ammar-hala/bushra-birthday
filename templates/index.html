@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Bushra 💕</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- ═══════════════════════════════════════ -->
+  <!-- PAGE 1 · STARTER + COUNTDOWN           -->
+  <!-- ═══════════════════════════════════════ -->
+  <div id="page-start" class="page active">
+    <div class="card">
+      <div class="gift-icon">🎁</div>
+      <p class="subtitle">Something is waiting for you…</p>
+      <h1 class="big-name">Bushra</h1>
+
+      <div id="countdown-area" class="countdown-grid">
+        <div class="time-unit">
+          <span class="time-num" id="t-days">00</span>
+          <span class="time-label">Days</span>
+        </div>
+        <span class="time-sep">:</span>
+        <div class="time-unit">
+          <span class="time-num" id="t-hours">00</span>
+          <span class="time-label">Hours</span>
+        </div>
+        <span class="time-sep">:</span>
+        <div class="time-unit">
+          <span class="time-num" id="t-mins">00</span>
+          <span class="time-label">Mins</span>
+        </div>
+        <span class="time-sep">:</span>
+        <div class="time-unit">
+          <span class="time-num" id="t-secs">00</span>
+          <span class="time-label">Secs</span>
+        </div>
+      </div>
+      <p class="until-label">until May 2nd 🌸</p>
+
+      <button class="main-btn" onclick="goToPage('page-choice')">Open My Gift 🎁</button>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════ -->
+  <!-- PAGE 2 · YES OR NO                     -->
+  <!-- ═══════════════════════════════════════ -->
+  <div id="page-choice" class="page">
+    <div class="card">
+      <div class="emoji-big">🎀</div>
+      <p class="subtitle">Psst… Bushra…</p>
+      <h1 class="question">Do you want to<br />see your gift? 💝</h1>
+      <div class="choice-row">
+        <button class="yes-btn" onclick="goToPage('page-cake')">Yes! 🥰</button>
+        <button class="no-btn"  id="no-btn" onclick="goToPage('page-nodare')">No 🙄</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════ -->
+  <!-- PAGE 3 · HOW DARE YOU                  -->
+  <!-- ═══════════════════════════════════════ -->
+  <div id="page-nodare" class="page">
+    <div class="card dare-card">
+      <div class="dare-emoji">😤</div>
+      <h1 class="dare-title">HOW DARE YOU!!</h1>
+      <p class="dare-text">
+        Excuse me?? 🙅‍♀️✨<br />
+        That is absolutely, positively,<br />
+        100% <strong>NOT</strong> an option, missy! 😠<br /><br />
+        🥺💕 …okay I could never stay mad at you<br />
+        But still — you simply <em>must</em> say yes! 🎀✨
+      </p>
+      <button class="main-btn" onclick="goToPage('page-choice')">Okay okay… YES 🥺💝</button>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════ -->
+  <!-- PAGE 4 · BLOW THE CANDLES              -->
+  <!-- ═══════════════════════════════════════ -->
+  <div id="page-cake" class="page">
+    <div class="card">
+      <p class="subtitle">Almost there…</p>
+      <h1 class="cake-title">Tap the cake to blow<br />out your candles! 💨</h1>
+
+      <div class="cake-area" id="cake-area" onclick="blowCandles()">
+        <div class="candles-row">
+          <div class="candle-wrap">
+            <div class="flame" id="flame1"></div>
+            <div class="smoke" id="smoke1"></div>
+            <div class="candle-body pink"></div>
+          </div>
+          <div class="candle-wrap">
+            <div class="flame" id="flame2"></div>
+            <div class="smoke" id="smoke2"></div>
+            <div class="candle-body purple"></div>
+          </div>
+          <div class="candle-wrap">
+            <div class="flame" id="flame3"></div>
+            <div class="smoke" id="smoke3"></div>
+            <div class="candle-body yellow"></div>
+          </div>
+        </div>
+        <div class="cake-emoji">🎂</div>
+        <p class="tap-hint" id="tap-hint">👆 tap the cake!</p>
+      </div>
+
+      <p class="blow-success" id="blow-success">🎉 Woohoo!! 🥳✨</p>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════ -->
+  <!-- PAGE 5 · FINAL BIRTHDAY CARD           -->
+  <!-- ═══════════════════════════════════════ -->
+  <div id="page-final" class="page">
+    <div class="balloons">
+      <div class="balloon b1">🎈</div>
+      <div class="balloon b2">🎈</div>
+      <div class="balloon b3">🎈</div>
+      <div class="balloon b4">🎀</div>
+      <div class="balloon b5">🎈</div>
+    </div>
+
+    <div class="card final-card">
+      <div class="stars">✨ ✨ ✨</div>
+
+      <div class="final-cake">
+        🎂
+        <div class="birthday-candles">
+          <span>🕯️</span><span>🕯️</span><span>🕯️</span>
+        </div>
+      </div>
+
+      <h1 class="title">Happy Birthday</h1>
+      <h2 class="name">Bushra</h2>
+      <p class="age">Turning the beautiful age of <span class="highlight">26</span> 🌸</p>
+
+      <div class="divider">💕 · 💕 · 💕</div>
+
+      <p class="message">
+        To the most wonderful woman in my world —<br />
+        May your day be filled with as much joy, warmth,<br />
+        and love as you bring into every single day of my life.<br /><br />
+        You deserve every beautiful thing this world has to offer.<br />
+        Here's to you, my love. 🌹
+      </p>
+
+      <div class="divider">🌷 · 🌷 · 🌷</div>
+
+      <p class="date">May 2nd, 2026 · Forever yours 💌</p>
+
+    </div>
+  </div>
+
+  <script>
+    /* ── Page transition ── */
+    function goToPage(targetId) {
+      const current = document.querySelector('.page.active');
+      if (!current || current.id === targetId) return;
+      const next = document.getElementById(targetId);
+      current.classList.add('leaving');
+      setTimeout(() => {
+        current.classList.remove('active', 'leaving');
+        next.classList.add('active');
+        if (targetId === 'page-final') setTimeout(launchConfetti, 700);
+      }, 380);
+    }
+
+    /* ── Countdown ── */
+    const BIRTHDAY = new Date('2026-05-02T00:00:00');
+    function updateCountdown() {
+      const diff = BIRTHDAY - new Date();
+      if (diff <= 0) {
+        document.getElementById('countdown-area').innerHTML =
+          '<p class="today-text">🎉 Today is your special day! 🎉</p>';
+        return;
+      }
+      const pad = n => String(n).padStart(2, '0');
+      document.getElementById('t-days').textContent  = pad(Math.floor(diff / 86400000));
+      document.getElementById('t-hours').textContent = pad(Math.floor((diff % 86400000) / 3600000));
+      document.getElementById('t-mins').textContent  = pad(Math.floor((diff % 3600000) / 60000));
+      document.getElementById('t-secs').textContent  = pad(Math.floor((diff % 60000) / 1000));
+    }
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+
+    /* ── "No" button dodges on desktop ── */
+    const noBtn = document.getElementById('no-btn');
+    let dodges = 0;
+    if (!('ontouchstart' in window)) {
+      noBtn.addEventListener('mouseenter', function () {
+        if (dodges >= 3) return;
+        dodges++;
+        const x = (Math.random() > 0.5 ? 1 : -1) * (50 + Math.random() * 70);
+        const y = (Math.random() > 0.5 ? 1 : -1) * (30 + Math.random() * 40);
+        this.style.transition = 'transform 0.15s ease-out';
+        this.style.transform  = `translate(${x}px, ${y}px)`;
+      });
+    }
+    noBtn.addEventListener('click', function () {
+      this.style.transform = '';
+      this.style.transition = '';
+      dodges = 0;
+    });
+
+    /* ── Blow candles ── */
+    let blowing = false;
+    function blowCandles() {
+      if (blowing) return;
+      blowing = true;
+      document.getElementById('tap-hint').style.display = 'none';
+
+      [1, 2, 3].forEach((n, i) => {
+        setTimeout(() => {
+          const flame = document.getElementById('flame' + n);
+          const smoke = document.getElementById('smoke' + n);
+          flame.classList.add('blown');
+          smoke.classList.add('puff');
+        }, i * 420);
+      });
+
+      setTimeout(() => {
+        document.getElementById('blow-success').classList.add('show');
+        setTimeout(() => goToPage('page-final'), 1800);
+      }, 3 * 420 + 400);
+    }
+
+    /* ── Confetti ── */
+    const canvas = document.getElementById('confetti-canvas');
+    const ctx    = canvas.getContext('2d');
+    const resize = () => { canvas.width = innerWidth; canvas.height = innerHeight; };
+    resize();
+    window.addEventListener('resize', resize);
+
+    const COLORS = ['#ff6b9d','#ff9e7d','#ffce54','#a29bfe','#74b9ff','#fd79a8','#fdcb6e'];
+    let pieces = [], animating = false, rafId;
+
+    function mkPiece() {
+      return {
+        x: Math.random() * canvas.width, y: -10,
+        size: Math.random() * 10 + 5,
+        color: COLORS[Math.floor(Math.random() * COLORS.length)],
+        vy: Math.random() * 3 + 1.5, vx: (Math.random() - 0.5) * 2,
+        rot: Math.random() * 360, rotV: (Math.random() - 0.5) * 4,
+        circ: Math.random() > 0.5,
+      };
+    }
+
+    function drawPiece(p) {
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot * Math.PI / 180);
+      ctx.fillStyle = p.color;
+      ctx.globalAlpha = 0.85;
+      if (p.circ) {
+        ctx.beginPath(); ctx.arc(0, 0, p.size / 2, 0, Math.PI * 2); ctx.fill();
+      } else {
+        ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.5);
+      }
+      ctx.restore();
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      pieces = pieces.filter(p => p.y <= canvas.height);
+      pieces.forEach(p => { p.y += p.vy; p.x += p.vx; p.rot += p.rotV; drawPiece(p); });
+      if (pieces.length || animating) rafId = requestAnimationFrame(animate);
+      else ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+
+    function launchConfetti() {
+      animating = true;
+      for (let i = 0; i < 180; i++) setTimeout(() => pieces.push(mkPiece()), i * 18);
+      cancelAnimationFrame(rafId);
+      animate();
+      setTimeout(() => { animating = false; }, 3600);
+    }
+  </script>
+</body>
+</html>

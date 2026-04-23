@@ -1,0 +1,486 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 30%, #ff9a9e 60%, #fad0c4 100%);
+  font-family: "Poppins", sans-serif;
+  overflow: hidden;
+}
+
+#confetti-canvas {
+  position: fixed; inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ═══════════════════════════════
+   PAGE SYSTEM
+═══════════════════════════════ */
+.page {
+  display: none;
+  position: fixed; inset: 0;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 1;
+}
+
+.page.active,
+.page.leaving {
+  display: flex;
+}
+
+.page.active  { animation: pageIn  0.55s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.page.leaving { animation: pageOut 0.38s ease forwards; pointer-events: none; }
+
+@keyframes pageIn  {
+  from { opacity: 0; transform: translateY(22px) scale(0.96); }
+  to   { opacity: 1; transform: translateY(0)    scale(1);    }
+}
+@keyframes pageOut {
+  from { opacity: 1; }
+  to   { opacity: 0; transform: scale(0.95); }
+}
+
+/* ═══════════════════════════════
+   SHARED CARD
+═══════════════════════════════ */
+.card {
+  background: rgba(255,255,255,0.88);
+  backdrop-filter: blur(14px);
+  border-radius: 28px;
+  padding: 44px 36px;
+  max-width: 420px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(255,100,150,0.25), 0 4px 24px rgba(0,0,0,0.07);
+}
+
+.subtitle {
+  font-size: 0.9rem;
+  color: #c084a0;
+  font-weight: 300;
+  letter-spacing: 0.5px;
+  margin-bottom: 4px;
+}
+
+.main-btn {
+  margin-top: 24px;
+  padding: 14px 36px;
+  font-size: 1rem;
+  font-family: "Poppins", sans-serif;
+  font-weight: 600;
+  color: #fff;
+  background: linear-gradient(135deg, #e84393, #ff6b9d);
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(232,67,147,0.4);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  letter-spacing: 0.4px;
+}
+.main-btn:hover  { transform: translateY(-2px) scale(1.03); box-shadow: 0 10px 28px rgba(232,67,147,0.5); }
+.main-btn:active { transform: scale(0.97); }
+
+/* ═══════════════════════════════
+   PAGE 1 · STARTER
+═══════════════════════════════ */
+.gift-icon {
+  font-size: 4rem;
+  animation: giftPulse 2s ease-in-out infinite;
+  display: block;
+  margin-bottom: 6px;
+}
+@keyframes giftPulse {
+  0%,100% { transform: scale(1) rotate(-3deg); }
+  50%     { transform: scale(1.12) rotate(3deg); }
+}
+
+.big-name {
+  font-family: "Dancing Script", cursive;
+  font-size: 3.2rem;
+  background: linear-gradient(135deg, #e84393, #ff6b9d, #ff9e7d);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin: 4px 0 20px;
+}
+
+/* Countdown */
+.countdown-grid {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.time-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: linear-gradient(135deg, #ffe4f0, #ffd6eb);
+  border-radius: 14px;
+  padding: 12px 14px 8px;
+  min-width: 62px;
+  box-shadow: 0 4px 12px rgba(232,67,147,0.12);
+}
+.time-num {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #e84393;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.time-label {
+  font-size: 0.65rem;
+  color: #c084a0;
+  font-weight: 400;
+  margin-top: 4px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.time-sep {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #e84393;
+  margin-top: -8px;
+  align-self: center;
+}
+.until-label {
+  font-size: 0.85rem;
+  color: #c084a0;
+  font-weight: 300;
+  margin-bottom: 4px;
+}
+.today-text {
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: #e84393;
+  padding: 20px 0;
+}
+
+/* ═══════════════════════════════
+   PAGE 2 · YES / NO
+═══════════════════════════════ */
+.emoji-big {
+  font-size: 4.5rem;
+  animation: spin 6s linear infinite;
+  display: block;
+  margin-bottom: 8px;
+}
+@keyframes spin {
+  0%,100% { transform: rotate(-8deg) scale(1); }
+  50%     { transform: rotate(8deg) scale(1.08); }
+}
+
+.question {
+  font-family: "Dancing Script", cursive;
+  font-size: 2.2rem;
+  color: #c0385a;
+  line-height: 1.3;
+  margin: 8px 0 28px;
+}
+
+.choice-row {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.yes-btn {
+  padding: 14px 38px;
+  font-size: 1.05rem;
+  font-family: "Poppins", sans-serif;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(135deg, #e84393, #ff6b9d);
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(232,67,147,0.4);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  animation: yesPulse 1.8s ease-in-out infinite;
+}
+.yes-btn:hover  { transform: scale(1.06); box-shadow: 0 10px 28px rgba(232,67,147,0.5); }
+.yes-btn:active { transform: scale(0.96); }
+
+@keyframes yesPulse {
+  0%,100% { box-shadow: 0 6px 20px rgba(232,67,147,0.4); }
+  50%     { box-shadow: 0 6px 28px rgba(232,67,147,0.65); }
+}
+
+.no-btn {
+  padding: 10px 24px;
+  font-size: 0.85rem;
+  font-family: "Poppins", sans-serif;
+  font-weight: 400;
+  color: #aaa;
+  background: transparent;
+  border: 2px solid #ddd;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: transform 0.2s ease-out, color 0.2s, border-color 0.2s;
+  position: relative;
+}
+.no-btn:hover { color: #bbb; border-color: #ccc; }
+
+/* ═══════════════════════════════
+   PAGE 3 · HOW DARE YOU
+═══════════════════════════════ */
+.dare-card { border: 3px solid #ffb3c6; }
+
+.dare-emoji {
+  font-size: 5rem;
+  display: block;
+  margin-bottom: 8px;
+  animation: shake 0.6s ease-in-out infinite;
+}
+@keyframes shake {
+  0%,100% { transform: rotate(-5deg); }
+  50%     { transform: rotate(5deg); }
+}
+
+.dare-title {
+  font-family: "Dancing Script", cursive;
+  font-size: 2.8rem;
+  color: #e84393;
+  margin-bottom: 16px;
+  line-height: 1.2;
+}
+
+.dare-text {
+  font-size: 0.95rem;
+  color: #666;
+  line-height: 1.9;
+  font-weight: 300;
+}
+.dare-text strong { color: #e84393; font-weight: 700; }
+.dare-text em     { color: #c084a0; }
+
+/* ═══════════════════════════════
+   PAGE 4 · BLOW CANDLES
+═══════════════════════════════ */
+.cake-title {
+  font-family: "Dancing Script", cursive;
+  font-size: 2rem;
+  color: #c0385a;
+  line-height: 1.3;
+  margin: 6px 0 24px;
+}
+
+.cake-area {
+  cursor: pointer;
+  display: inline-block;
+  padding: 12px 20px 8px;
+  border-radius: 20px;
+  transition: background 0.2s;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.cake-area:hover  { background: rgba(232,67,147,0.06); }
+.cake-area:active { transform: scale(0.97); }
+
+.candles-row {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 18px;
+  margin-bottom: 4px;
+}
+
+.candle-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+/* Flame */
+.flame {
+  width: 14px;
+  height: 22px;
+  background: radial-gradient(ellipse at 50% 65%, #fff 0%, #ffd700 35%, #ff8c00 70%, transparent 100%);
+  border-radius: 50% 50% 35% 35% / 60% 60% 40% 40%;
+  box-shadow: 0 0 10px 3px rgba(255,140,0,0.55), 0 0 22px 7px rgba(255,215,0,0.3);
+  animation: flicker 0.65s ease-in-out infinite alternate;
+  transform-origin: bottom center;
+  margin-bottom: 3px;
+}
+@keyframes flicker {
+  from { transform: scaleX(1)   scaleY(1)   rotate(-3deg); opacity: 0.95; }
+  to   { transform: scaleX(0.88) scaleY(1.1) rotate(3deg);  opacity: 1;   }
+}
+.flame.blown {
+  animation: blowOut 0.5s ease-out forwards !important;
+}
+@keyframes blowOut {
+  0%   { transform: scaleX(1) scaleY(1);     opacity: 1; filter: blur(0); }
+  40%  { transform: scaleX(2.8) scaleY(0.3) translateX(6px); opacity: 0.7; filter: blur(1px); }
+  100% { transform: scaleX(0) scaleY(0);     opacity: 0; filter: blur(2px); }
+}
+
+/* Smoke puff */
+.smoke {
+  position: absolute;
+  top: 0px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(160,160,160,0.5);
+  opacity: 0;
+  pointer-events: none;
+}
+.smoke.puff {
+  animation: smokePuff 1.2s ease-out forwards;
+}
+@keyframes smokePuff {
+  0%   { opacity: 0.7; transform: translateX(-50%) translateY(0)   scale(1); }
+  100% { opacity: 0;   transform: translateX(-50%) translateY(-28px) scale(2.5); }
+}
+
+/* Candle bodies */
+.candle-body {
+  width: 16px;
+  height: 52px;
+  border-radius: 4px 4px 3px 3px;
+}
+.candle-body.pink   { background: linear-gradient(to right, #ffb3c6, #ff6b9d, #ffb3c6); }
+.candle-body.purple { background: linear-gradient(to right, #c8b5e8, #9b59b6, #c8b5e8); }
+.candle-body.yellow { background: linear-gradient(to right, #ffe082, #ffc107, #ffe082); }
+
+.cake-emoji {
+  font-size: 5.5rem;
+  display: block;
+  line-height: 1;
+  animation: cakeBounce 2s ease-in-out infinite;
+}
+@keyframes cakeBounce {
+  0%,100% { transform: translateY(0); }
+  50%     { transform: translateY(-6px); }
+}
+
+.tap-hint {
+  font-size: 0.8rem;
+  color: #c084a0;
+  margin-top: 6px;
+  font-weight: 300;
+  letter-spacing: 0.3px;
+}
+
+.blow-success {
+  font-size: 1.5rem;
+  color: #e84393;
+  font-weight: 600;
+  margin-top: 16px;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+.blow-success.show { opacity: 1; }
+
+/* ═══════════════════════════════
+   PAGE 5 · FINAL BIRTHDAY CARD
+═══════════════════════════════ */
+
+/* Balloons — absolute inside fixed page */
+.balloons {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  display: flex;
+  justify-content: space-around;
+  pointer-events: none;
+  z-index: 0;
+}
+.balloon {
+  font-size: 2.8rem;
+  animation: floatUp 6s ease-in infinite;
+  opacity: 0;
+}
+.b1 { animation-delay: 0s;    animation-duration: 7s; }
+.b2 { animation-delay: 1.2s;  animation-duration: 6s; }
+.b3 { animation-delay: 2.5s;  animation-duration: 8s; }
+.b4 { animation-delay: 0.8s;  animation-duration: 6.5s; }
+.b5 { animation-delay: 3.2s;  animation-duration: 7.5s; }
+@keyframes floatUp {
+  0%   { transform: translateY(0)    rotate(-5deg); opacity: 0; }
+  10%  { opacity: 1; }
+  50%  { transform: translateY(-50vh) rotate(5deg);  opacity: 1; }
+  100% { transform: translateY(-110vh) rotate(-3deg); opacity: 0; }
+}
+
+.final-card {
+  position: relative;
+  z-index: 1;
+}
+
+.stars {
+  font-size: 1.3rem;
+  letter-spacing: 6px;
+  margin-bottom: 10px;
+  animation: sparkle 2s ease-in-out infinite alternate;
+}
+@keyframes sparkle {
+  from { opacity: 0.5; transform: scale(1); }
+  to   { opacity: 1;   transform: scale(1.08); }
+}
+
+.final-cake {
+  font-size: 4.5rem;
+  animation: cakeBounce 2s ease-in-out infinite;
+  line-height: 1;
+  margin-bottom: 6px;
+}
+.birthday-candles {
+  font-size: 1.3rem;
+  letter-spacing: 4px;
+}
+
+.title {
+  font-family: "Dancing Script", cursive;
+  font-size: 2.5rem;
+  background: linear-gradient(135deg, #e84393, #ff6b9d, #ff9e7d);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-top: 8px;
+}
+
+.name {
+  font-family: "Dancing Script", cursive;
+  font-size: 3.2rem;
+  color: #c0385a;
+  margin: 4px 0 8px;
+}
+
+.age      { font-size: 0.92rem; color: #888; font-weight: 300; margin-bottom: 10px; }
+.highlight{ font-weight: 700; color: #e84393; font-size: 1.1rem; }
+.divider  { color: #ffaac8; font-size: 1rem; letter-spacing: 6px; margin: 12px 0; }
+.message  { font-size: 0.9rem; color: #555; line-height: 1.9; font-weight: 300; }
+.date     { font-size: 0.8rem; color: #bbb; margin-top: 4px; letter-spacing: 0.4px; }
+
+/* ═══════════════════════════════
+   MOBILE
+═══════════════════════════════ */
+@media (max-width: 400px) {
+  .card        { padding: 32px 20px; }
+  .big-name    { font-size: 2.6rem; }
+  .question    { font-size: 1.85rem; }
+  .dare-title  { font-size: 2.3rem; }
+  .cake-title  { font-size: 1.75rem; }
+  .title       { font-size: 2.1rem; }
+  .name        { font-size: 2.6rem; }
+  .final-cake  { font-size: 3.8rem; }
+}
+
+/* Countdown fits any phone width */
+@media (max-width: 420px) {
+  .countdown-grid { gap: 4px; }
+  .time-unit  { min-width: 0; flex: 1; padding: 10px 6px 6px; }
+  .time-num   { font-size: 1.5rem; }
+  .time-label { font-size: 0.58rem; }
+  .time-sep   { font-size: 1.4rem; flex-shrink: 0; }
+}
